@@ -35,7 +35,7 @@
   ],
   "scripts": {
     "coverage": "vitest run --coverage",
-    "check": "pnpm run lint && pnpm run typecheck && pnpm test",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run typecheck:ci && pnpm run test:coverage && pnpm build && pnpm run verify:self-contained && pnpm run verify:artifacts && pnpm run check:readmes",
     "build": "tsc --noEmitOnError && node scripts/fix-dts.mjs && node scripts/bundle-client.mjs",
     "prepare": "node scripts/prepare.mjs",
     "prepublishOnly": "npm run build && npm test",
