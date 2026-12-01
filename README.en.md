@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-github-hero-en-dark.webp">
-  <img src="docs/assets/dsh-github-hero-en-light.webp" width="100%" alt="dsh-github: write GitHub from an agent — every write passes a human approval gate, reads bypass it, and the token is resolved per call">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-hero-en-light.webp" width="100%" alt="dsh-github: write GitHub from an agent — every write passes a human approval gate, reads bypass it, and the token is resolved per call">
 </picture>
 
 # dsh-github
@@ -41,8 +41,8 @@ dsh plugin --profile <name> add @perrylink/dsh-github
 `dsh-github` puts GitHub inside the agent's turn while keeping every write on a leash: tools such as `pr_create`, `pr_merge`, `review_post`, and `issue_close` only reach GitHub after `ctx.approval` returns an explicit yes. Read surfaces — PR metadata, capped diffs, files, search, and status checks — return without a prompt. `/review` runs a deterministic multi-file analyzer as a background job on `ctx.jobs`, while the CI side ships a composite action, a polling review bot, and a status-check gate. The token is resolved per operation from the credentials seam, the environment, or the `gh` CLI, sent only in the `Authorization` header, and never appears in logs, events, cards, command output, or errors.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-github-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-github-flow-v5-light.svg" width="100%" alt="dsh-github structure: seven read tools take a next() overpass, eight write tools stop at tools/pre-execute → allowedActions → ctx.approval, and both tracks merge into one api.github.com trunk; below, the /review job and the CI status gate feed back into the same gate">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-flow-v5-light.svg" width="100%" alt="dsh-github structure: seven read tools take a next() overpass, eight write tools stop at tools/pre-execute → allowedActions → ctx.approval, and both tracks merge into one api.github.com trunk; below, the /review job and the CI status gate feed back into the same gate">
 </picture>
 
 ## Three-step setup
@@ -92,7 +92,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ### Examples
 
-![dsh-github: real terminal run](docs/assets/dsh-github-demo.gif)
+![dsh-github: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

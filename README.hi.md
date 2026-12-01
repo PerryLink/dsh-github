@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-github-hero-en-dark.webp">
-  <img src="docs/assets/dsh-github-hero-en-light.webp" width="100%" alt="dsh-github: एजेंट से GitHub पर लिखें; हर write मानवीय approval gate से गुज़रता है, reads उसे bypass करते हैं और token हर call पर resolve होता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-hero-en-light.webp" width="100%" alt="dsh-github: एजेंट से GitHub पर लिखें; हर write मानवीय approval gate से गुज़रता है, reads उसे bypass करते हैं और token हर call पर resolve होता है">
 </picture>
 
 # dsh-github
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add @perrylink/dsh-github
 `dsh-github` GitHub को एजेंट के turn में लाता है और हर write को approval से बाँधता है: `pr_create`, `pr_merge`, `review_post`, `issue_close` जैसे टूल `ctx.approval` से स्पष्ट हाँ मिलने के बाद ही GitHub तक पहुँचते हैं। पढ़ने वाली सतहें — PR metadata, सीमित diff, फ़ाइलें, खोज और status checks — बिना पूछे लौटती हैं। `/review` `ctx.jobs` पर deterministic multi-file analyzer को background job के रूप में चलाता है; CI पक्ष में composite action, polling review bot और status-check gate हैं। token हर operation पर credentials seam, environment या `gh` CLI से resolve होता है, केवल `Authorization` header में जाता है, और logs, events, cards, command output या errors में कभी नहीं दिखता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-github-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-github-flow-v5-light.svg" width="100%" alt="dsh-github संरचना: सात read टूल next() overpass से जाते हैं, आठ write टूल tools/pre-execute → allowedActions → ctx.approval पर रुकते हैं, और दोनों tracks एक ही api.github.com trunk में मिलते हैं; नीचे /review job और CI status gate उसी gate पर लौटते हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-flow-v5-light.svg" width="100%" alt="dsh-github संरचना: सात read टूल next() overpass से जाते हैं, आठ write टूल tools/pre-execute → allowedActions → ctx.approval पर रुकते हैं, और दोनों tracks एक ही api.github.com trunk में मिलते हैं; नीचे /review job और CI status gate उसी gate पर लौटते हैं">
 </picture>
 
-![dsh-github का असली टर्मिनल रन](docs/assets/dsh-github-demo.gif)
+![dsh-github का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

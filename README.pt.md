@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-github-hero-en-dark.webp">
-  <img src="docs/assets/dsh-github-hero-en-light.webp" width="100%" alt="dsh-github: escreva no GitHub a partir do agente; toda gravação passa por uma barreira de aprovação humana, as leituras a contornam e o token é resolvido por operação">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-hero-en-light.webp" width="100%" alt="dsh-github: escreva no GitHub a partir do agente; toda gravação passa por uma barreira de aprovação humana, as leituras a contornam e o token é resolvido por operação">
 </picture>
 
 # dsh-github
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add @perrylink/dsh-github
 `dsh-github` coloca o GitHub dentro do turno do agente e, ao mesmo tempo, amarra cada gravação a uma aprovação: ferramentas como `pr_create`, `pr_merge`, `review_post` e `issue_close` só chegam ao GitHub depois que `ctx.approval` devolve um sim explícito. As superfícies de leitura — metadados de PR, diff truncado, arquivos, busca e checks — respondem sem perguntar. `/review` roda um analisador determinístico de vários arquivos como job em segundo plano em `ctx.jobs`, e o lado de CI traz uma ação composta, um bot de revisão por polling e uma barreira de status-check. O token é resolvido por operação na camada de credenciais, no ambiente ou na CLI `gh`, enviado apenas no cabeçalho `Authorization` e nunca aparece em logs, eventos, cards, saídas de comandos ou erros.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-github-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-github-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-github: sete ferramentas de leitura passam por um viaduto next(), oito de gravação param em tools/pre-execute → allowedActions → ctx.approval e as duas vias convergem em um único tronco api.github.com; abaixo, o job /review e a barreira de CI retornam à mesma porta">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-github: sete ferramentas de leitura passam por um viaduto next(), oito de gravação param em tools/pre-execute → allowedActions → ctx.approval e as duas vias convergem em um único tronco api.github.com; abaixo, o job /review e a barreira de CI retornam à mesma porta">
 </picture>
 
-![dsh-github: execução real de terminal](docs/assets/dsh-github-demo.gif)
+![dsh-github: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-github/main/docs/assets/dsh-github-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 
