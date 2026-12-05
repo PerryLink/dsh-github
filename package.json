@@ -1,6 +1,6 @@
 {
   "name": "@perrylink/dsh-github",
-  "version": "0.7.37",
+  "version": "0.7.38",
   "description": "Official-grade GitHub CI for DeepSeek Harness: composite action (review PRs / fix CI / report), polling PR review bot with idempotent inline comments, a status-check gate, and approval-gated PR/issue/repo/file tools",
   "type": "module",
   "main": "lib/index.js",
@@ -131,7 +131,7 @@
   },
   "dependencies": {},
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.5-alpha.1",
+    "@deepseek-ai/cordis": "^4.0.5-alpha.1 || ~4.2.0-alpha.3",
     "@deepseek-ai/dsh-agent": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
     "@deepseek-ai/dsh-client-ui-plugin-manager": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
     "@deepseek-ai/dsh-client-ui-primitives": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
@@ -146,7 +146,7 @@
     "@deepseek-ai/dsh-tools": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
     "@deepseek-ai/dsh-user-approval": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
     "react": "^18.0.0 || ^19.0.0",
-    "@deepseek-ai/schemastery": "^3.18.5"
+    "@deepseek-ai/schemastery": "^3.18.5 || ~3.20.0-alpha.3"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-client-ui-plugin-manager": {
@@ -163,28 +163,29 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-util-values": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-agent": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-attachment": "0.2.1-rc.2",
-    "@deepseek-ai/cordis": "^4.0.5-alpha.1",
+    "@deepseek-ai/dsh-util-values": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-agent": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-attachment": "0.2.3-alpha.4",
+    "@deepseek-ai/cordis": "4.2.0-alpha.3",
     "@deepseek-ai/cordis-plugin-loader": "^1.0.6-alpha.1",
-    "@deepseek-ai/dsh-credentials": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-jobs": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-llm": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-session": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-settings": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-subagent": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-tools": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-user-approval": "0.2.1-rc.2",
-    "@deepseek-ai/schemastery": "^3.18.5",
+    "@deepseek-ai/dsh-credentials": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-jobs": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-session": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-settings": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-subagent": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-user-approval": "0.2.3-alpha.4",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.3",
     "@types/node": "^22.0.0",
-    "@types/react": "18.3.31",
+    "@types/react": "~19.3",
     "@vitest/coverage-v8": "3.2.7",
     "oxlint": "0.18.1",
-    "react": "18.3.1",
+    "react": "^19.3.1",
     "typescript": "^5.7.0",
     "vitest": "^3.2.0",
-    "@deepseek-ai/dsh-working-directory": "0.2.1-rc.2"
+    "@deepseek-ai/dsh-working-directory": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tool-registry-native": "0.2.3-alpha.4"
   },
   "funding": {
     "type": "individual",

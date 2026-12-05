@@ -9,6 +9,7 @@
 import { Context, type Fiber } from '@deepseek-ai/cordis'
 import { ToolCallId } from '@deepseek-ai/dsh-llm'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import { describe, expect, it } from 'vitest'
 import { applyWithDeps, Config, type PluginConfig } from '../src/index.ts'
 import { MockApproval, MockCommands, MockCredentials, MockJobs, TOKEN, jsonResponse, stubFetch } from './helpers.ts'
@@ -31,6 +32,7 @@ async function mountRuntime() {
   const ctx = new Context()
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined } as never)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolRegistry)
   ctx.provide('commands', new MockCommands())
   ctx.provide('jobs', new MockJobs())
   ctx.provide('approval', new MockApproval())
@@ -58,7 +60,7 @@ describe('gh_repo tool three interfaces', () => {
     const { ctx, fiber } = await mountRuntime()
     try {
       // 1. Model-visible schema: the registry's normalized projection.
-      const schemas = ctx.tools.schemas()
+      const schemas = ctx.tools.getAll()
       const schema = schemas.find(entry => entry.name === 'gh_repo')
       expect(schema).toBeDefined()
       expect(schema?.parameters).toMatchObject({
@@ -74,12 +76,11 @@ describe('gh_repo tool three interfaces', () => {
       expect(output.oneOf).toHaveLength(2)
 
       // 2+3. One execution yields the canonical value AND the rendered content.
-      const result = await ctx.tools.execute({
-        callId: ToolCallId('dsh-github-three-interfaces'),
-        name: 'gh_repo',
-        arguments: { ownerRepo: 'o/r' },
+      const batch = await ctx.tools.execute({
+        calls: [{ type: 'tool-call', id: ToolCallId('dsh-github-three-interfaces'), name: 'gh_repo', arguments: JSON.stringify({ ownerRepo: 'o/r' }) }],
         signal: new AbortController().signal,
       })
+      const result = batch.results[0]!.result
       expect(result.isError).toBe(false)
       expect(result.value).toEqual({
         repo: 'o/r',
@@ -114,6 +115,7 @@ describe('gh_repo tool three interfaces', () => {
     const ctx = new Context()
     ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined } as never)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(NativeToolRegistry)
     ctx.provide('commands', new MockCommands())
     ctx.provide('jobs', new MockJobs())
     ctx.provide('approval', new MockApproval())
@@ -133,12 +135,11 @@ describe('gh_repo tool three interfaces', () => {
       }),
     }, config)
     try {
-      const result = await ctx.tools.execute({
-        callId: ToolCallId('dsh-github-three-interfaces-error'),
-        name: 'gh_repo',
-        arguments: { ownerRepo: 'o/r' },
+      const batch = await ctx.tools.execute({
+        calls: [{ type: 'tool-call', id: ToolCallId('dsh-github-three-interfaces-error'), name: 'gh_repo', arguments: JSON.stringify({ ownerRepo: 'o/r' }) }],
         signal: new AbortController().signal,
       })
+      const result = batch.results[0]!.result
       expect(result.isError).toBe(false)
       expect(result.value).toEqual(expect.objectContaining({ status: 'error' }))
       expect(result.value).toHaveProperty('message')

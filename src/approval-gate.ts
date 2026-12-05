@@ -10,8 +10,9 @@
  * waterfall contract requires it. Approval reasons preview what would be
  * published (titles, body lengths, and the first line of an overridden review
  * body) without ever containing the token.
- * @module dsh-github/approval-gate
+* @module dsh-github/approval-gate
  */
+import type {} from '@deepseek-ai/dsh-user-approval'
 import type { Context } from '@deepseek-ai/cordis'
 import type { PreToolDecision, ToolExecution } from '@deepseek-ai/dsh-tools'
 import type { GithubAction } from './config.ts'
