@@ -9,7 +9,7 @@ packages:
 # minimum-release-age window; exclude the whole scope so installs (local and
 # CI frozen-lockfile) resolve regardless of the clock.
 minimumReleaseAgeExclude:
-  - '@deepseek-ai/* || 0.2.3-alpha.4'
+  - '@deepseek-ai/*'
   - '@deepseek-ai/cordis-plugin-loader@1.2.0-alpha.3'
   - '@deepseek-ai/cordis@4.2.0-alpha.3'
   - '@deepseek-ai/cosmokit@1.10.0-alpha.3'
