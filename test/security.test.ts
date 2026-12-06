@@ -37,7 +37,7 @@ describe('token non-leakage (S2)', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async (args: string[]) => {
         if (args.join(' ').includes('rev-parse')) return { stdout: 'feat/shiny\n' }
         if (args.join(' ').includes('status')) return { stdout: '' }
@@ -105,7 +105,7 @@ describe('token non-leakage (S2)', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('no git') },
       fetchImpl: stubFetch([{ match: () => true, respond: () => jsonResponse(500, { message: 'boom' }) }]),
     })
@@ -139,7 +139,7 @@ describe('token non-leakage (S2)', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -172,7 +172,7 @@ describe('token non-leakage (S2)', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -207,7 +207,7 @@ describe('token non-leakage (S2)', () => {
       const services = makeServices()
       services.credentials.values.set('GITHUB_TOKEN', TOKEN)
       await loadPlugin(services, {
-        config: { defaultOwnerRepo: 'o/r', ci: { enabled: true, pollIntervalMs: 0, reportDir } },
+        config: { defaultOwnerRepo: 'o/r', enableWriteTools: true, ci: { enabled: true, pollIntervalMs: 0, reportDir } },
         runGit: async () => { throw new Error('unused') },
         fetchImpl: stubFetch([
           { match: (m: string, u: URL, i?: RequestInit) => m === 'GET' && u.pathname === '/repos/o/r/pulls/7' && accept(i) !== 'application/vnd.github.diff', respond: () => jsonResponse(200, PULL_PAYLOAD) },

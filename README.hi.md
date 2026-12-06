@@ -154,6 +154,8 @@ created pull request #7: https://github.com/o/r/pull/7 (main ← feat/shiny)
 
 ### उपकरण और सतहें
 
+सात read टूल डिफ़ॉल्ट रूप से register होते हैं। आठ write टूल केवल `enableWriteTools: true` होने पर register होते हैं; `ci_run` के लिए `ci.enabled` भी ज़रूरी है।
+
 | सतह | प्रकार | नोट्स |
 |---|---|---|
 | `pr_create` | tool | एक pull request बनाता है (write; approval-नियंत्रित) |
@@ -201,9 +203,10 @@ created pull request #7: https://github.com/o/r/pull/7 (main ← feat/shiny)
 | `maxDiffChars` | `8000` | reviews में पढ़े जाने वाले PR diffs की character सीमा |
 | `reviewMode` | `static` | Review engine: `static` (deterministic analyzer) या `model` (host के `subagents` seam के ज़रिए one-shot subagent; seam अनुपस्थित होने पर fail loud) |
 | `ci` | `{ enabled: false, … }` | CI integration section: polling review bot, status-check gate और one-shot `ci_run` tool (सभी `ci.*` keys इसी में हैं) |
+| `enableWriteTools` | `false` | आठ write टूल register करता है; डिफ़ॉल्ट में केवल सात read टूल उपलब्ध होते हैं। register होने पर भी writes approval gate से गुज़रती हैं |
 
 <details>
-<summary>पूरी कॉन्फ़िगरेशन तालिका (23 कुंजियाँ)</summary>
+<summary>पूरी कॉन्फ़िगरेशन तालिका (24 कुंजियाँ)</summary>
 
 | कुंजी | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
@@ -228,6 +231,7 @@ created pull request #7: https://github.com/o/r/pull/7 (main ← feat/shiny)
 | `requestTimeoutMs` | `30000` | प्रति request का hard timeout; exceed होने पर fetch abort |
 | `apiBaseUrl` | `https://api.github.com` | GitHub REST base URL (GitHub Enterprise) |
 | `allowedActions` | `['pr.create','pr.merge','pr.update','review.post','issue.create','issue.comment','issue.close','ci.run']` | Write-action whitelist; बाकी सब approval से पहले अस्वीकार |
+| `enableWriteTools` | `false` | आठ write टूल register करता है; डिफ़ॉल्ट में केवल सात read टूल उपलब्ध होते हैं। register होने पर भी writes approval gate से गुज़रती हैं |
 | `workspaceDir` | process cwd | read-only git inspection के लिए working directory |
 | `ci` | `{ enabled: false, … }` | CI integration section: polling review bot, status-check gate और one-shot `ci_run` tool (सभी `ci.*` keys इसी में हैं) |
 

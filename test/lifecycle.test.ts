@@ -12,14 +12,10 @@ import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import { describe, expect, it } from 'vitest'
 import * as plugin from '../src/index.ts'
 import { applyWithDeps, Config, type PluginConfig } from '../src/index.ts'
+import { READ_TOOL_NAMES, WRITE_TOOL_NAMES } from '../src/tool-tiers.ts'
 import { MockApproval, MockCommands, MockCredentials, MockJobs } from './helpers.ts'
 
-/** The twelve tools registered when the CI surface is off (ci.enabled=false). */
-const BASE_TOOLS = [
-  'pr_create', 'pr_merge', 'pr_update', 'review_post',
-  'issue_open', 'issue_comment', 'issue_close',
-  'gh_review', 'gh_issue', 'gh_search', 'gh_repo', 'gh_file',
-]
+/** The default surface is the read tier; the write tier needs enableWriteTools. */
 
 // ---------------------------------------------------------------------------
 // C2: the function-plugin namespace must survive Loader unwrapping
@@ -64,15 +60,17 @@ describe('fiber disposal', () => {
     }, config)
 
     try {
-      for (const name of BASE_TOOLS) {
+      for (const name of READ_TOOL_NAMES) {
         expect(ctx.tools.get(name)).toBeDefined()
       }
-      // ci_run is only registered when ci.enabled; the default leaves it out.
-      expect(ctx.tools.get('ci_run')).toBeUndefined()
+      // The write tier, ci_run included, stays unregistered by default.
+      for (const name of WRITE_TOOL_NAMES) {
+        expect(ctx.tools.get(name)).toBeUndefined()
+      }
 
       await fiber.dispose()
 
-      for (const name of BASE_TOOLS) {
+      for (const name of READ_TOOL_NAMES) {
         expect(ctx.tools.get(name)).toBeUndefined()
       }
     } finally {

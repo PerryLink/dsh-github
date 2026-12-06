@@ -114,6 +114,13 @@ export interface Config {
     apiBaseUrl: string;
     /** Whitelist of write actions; everything else is denied before approval. */
     allowedActions: GithubAction[];
+    /**
+     * Whether to register the write tools. Defaults to false: the default tool
+     * surface is read-only, so a profile that never writes to GitHub cannot see
+     * or call a write tool. Registered writes stay approval-gated and bounded by
+     * {@link allowedActions}.
+     */
+    enableWriteTools: boolean;
     /** Working directory for read-only git inspection; defaults to the process cwd. */
     workspaceDir?: string;
     /** CI integration: bot, gate, and one-shot runner (see {@link CiConfig}). */

@@ -72,7 +72,10 @@ describe('action-patch.mjs local guard', () => {
       INPUT_OWNER_REPO: 'o/r',
     })
     expect(result.status).toBe(0)
-    expect(readFileSync(join(outputDir, 'dsh-github-ci.cordis.yml'), 'utf8')).toContain('dsh-github CI overlay')
+    const overlay = readFileSync(join(outputDir, 'dsh-github-ci.cordis.yml'), 'utf8')
+    expect(overlay).toContain('dsh-github CI overlay')
+    // The action needs the write tier for ci_run (and the review pipeline).
+    expect(overlay).toContain('enableWriteTools: true')
     expect(readFileSync(join(outputDir, 'task.txt'), 'utf8')).toContain('CI reporter')
   })
 })

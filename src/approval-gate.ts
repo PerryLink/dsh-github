@@ -15,22 +15,11 @@
 import type {} from '@deepseek-ai/dsh-user-approval'
 import type { Context } from '@deepseek-ai/cordis'
 import type { PreToolDecision, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { GithubAction } from './config.ts'
 import type { GithubState } from './state.ts'
-
-const ACTION_BY_TOOL: Record<string, GithubAction> = {
-  pr_create: 'pr.create',
-  pr_merge: 'pr.merge',
-  pr_update: 'pr.update',
-  review_post: 'review.post',
-  issue_open: 'issue.create',
-  issue_comment: 'issue.comment',
-  issue_close: 'issue.close',
-  ci_run: 'ci.run',
-}
+import { WRITE_TOOL_ACTIONS } from './tool-tiers.ts'
 
 /** Tools the gate intercepts; everything else delegates via next(). */
-const WRITE_TOOLS = new Set(Object.keys(ACTION_BY_TOOL))
+const WRITE_TOOLS = new Set(Object.keys(WRITE_TOOL_ACTIONS))
 
 /**
  * Structural view of the host approval service's live policy reader.
@@ -164,7 +153,7 @@ function askReason(toolName: string, args: Record<string, unknown>, state: Githu
 export function registerApprovalGate(ctx: Context, state: GithubState): () => void {
   return ctx.on('tools/pre-execute', async (exec, next): Promise<PreToolDecision> => {
     if (!WRITE_TOOLS.has(exec.name)) return next()
-    const action = ACTION_BY_TOOL[exec.name]
+    const action = WRITE_TOOL_ACTIONS[exec.name]
     if (action === undefined || !state.config.allowedActions.includes(action)) {
       return { kind: 'deny', reason: `dsh-github: action "${action ?? exec.name}" is not in allowedActions` }
     }

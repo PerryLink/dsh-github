@@ -7,3 +7,5 @@
       config:
         tokenSource: auto
         autoCommit: false
+        # Read-only tool surface by default; set true to register the write tools.
+        enableWriteTools: false

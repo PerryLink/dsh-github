@@ -1,9 +1,11 @@
 /**
  * dsh-github: GitHub integration for DeepSeek Harness.
  *
- * Tools: pr_create / pr_merge / pr_update / review_post / issue_open /
- * issue_comment / issue_close / ci_run (writes), gh_review / gh_issue /
- * gh_search / gh_repo / gh_file (reads). Commands: /pr create, /review
+ * Tools: seven read tools (gh_review / gh_issue / gh_search / gh_repo /
+ * gh_file / gh_repo_search / gh_checks) register by default; the eight write
+ * tools (pr_create / pr_merge / pr_update / review_post / issue_open /
+ * issue_comment / issue_close, plus ci_run when `ci.enabled`) register only
+ * when `enableWriteTools` is true. Commands: /pr create, /review
  * (start|stop|post), /issue open, /ci (scan|status|start|stop|run — when
  * `ci.enabled`). Background review jobs run the deterministic analyzer by
  * default; `reviewMode: "model"` delegates the capped diff to a one-shot
@@ -42,6 +44,18 @@ import { ciRunTool } from './ci/tool.ts'
 import { Config, type Config as PluginConfig } from './config.ts'
 
 export const name = 'dsh-github'
+
+/** Read tier: always registered, concurrency-safe, never approval-gated. */
+const READ_TOOL_FACTORIES = [
+  ghReviewTool, ghIssueTool, ghSearchTool, ghRepoTool, ghFileTool,
+  ghRepoSearchTool, ghChecksTool,
+] as const
+
+/** Write tier: registered only when `enableWriteTools` is true. */
+const WRITE_TOOL_FACTORIES = [
+  prCreateTool, prMergeTool, prUpdateTool, reviewPostTool,
+  issueOpenTool, issueCommentTool, issueCloseTool,
+] as const
 
 /** Services this plugin requires; all exist in any profile built on dsh-base. */
 export const inject = ['tools', 'commands', 'jobs', 'approval', 'credentials']
@@ -85,25 +99,14 @@ export function applyWithDeps(ctx: Context, config: PluginConfig, deps: PluginDe
   // minimal structural face (see types.ts).
   const state = createState({ credentials: ctx.credentials, subagents: ctx.get('subagents') as unknown as SubagentsService | undefined }, config, deps.runGit ?? runGitCli, deps.runGh ?? runGhCli, deps.fetchImpl)
 
-  // Service Provider — registers the GitHub tools on ctx.tools; the /pr
-  // /review /issue /ci commands and the write-approval gate register through
-  // the effects below.
-  ctx.tools.register(prCreateTool(state))
-  ctx.tools.register(prMergeTool(state))
-  ctx.tools.register(prUpdateTool(state))
-  ctx.tools.register(ghReviewTool(state))
-  ctx.tools.register(reviewPostTool(state))
-  ctx.tools.register(ghIssueTool(state))
-  ctx.tools.register(issueOpenTool(state))
-  ctx.tools.register(issueCommentTool(state))
-  ctx.tools.register(issueCloseTool(state))
-  ctx.tools.register(ghSearchTool(state))
-  ctx.tools.register(ghRepoTool(state))
-  ctx.tools.register(ghFileTool(state))
-  ctx.tools.register(ghRepoSearchTool(state))
-  ctx.tools.register(ghChecksTool(state))
-  if (config.ci.enabled) {
-    ctx.tools.register(ciRunTool(state))
+  // Service Provider — registers the read tier on ctx.tools; the write tier
+  // is opt-in through `enableWriteTools`, and ci_run additionally needs
+  // `ci.enabled`. The /pr /review /issue /ci commands and the approval gate
+  // register through the effects below.
+  for (const create of READ_TOOL_FACTORIES) ctx.tools.register(create(state))
+  if (config.enableWriteTools) {
+    for (const create of WRITE_TOOL_FACTORIES) ctx.tools.register(create(state))
+    if (config.ci.enabled) ctx.tools.register(ciRunTool(state))
   }
 
   ctx.effect(() => registerApprovalGate(ctx, state))

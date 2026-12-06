@@ -154,6 +154,8 @@ O `dsh-github` preenche a lacuna do GitHub entre o `dsh` e ferramentas como Clau
 
 ### Ferramentas e superfícies
 
+As sete ferramentas de leitura são registradas por padrão. As oito de gravação só são registradas com `enableWriteTools: true`; `ci_run` ainda exige `ci.enabled`.
+
 | Superfície | Tipo | Observações |
 |---|---|---|
 | `pr_create` | ferramenta | Cria uma pull request (gravação; com aprovação) |
@@ -201,9 +203,10 @@ Chaves mais usadas:
 | `maxDiffChars` | `8000` | Limite de caracteres para diffs de PR lidos nas revisões |
 | `reviewMode` | `static` | Motor de revisão: `static` (analisador determinístico) ou `model` (subagente de uso único pela seam `subagents` do host; falha em alto e bom som quando a seam está ausente) |
 | `ci` | `{ enabled: false, … }` | Seção de integração CI: bot de revisão por polling, barreira de status-check e a ferramenta de execução única `ci_run` (contém todas as chaves `ci.*`) |
+| `enableWriteTools` | `false` | Registra as oito ferramentas de gravação; por padrão apenas as sete de leitura são expostas. As gravações registradas continuam passando pela barreira de aprovação |
 
 <details>
-<summary>Tabela de configuração completa (23 chaves)</summary>
+<summary>Tabela de configuração completa (24 chaves)</summary>
 
 | Chave | Padrão | Significado |
 |---|---|---|
@@ -228,6 +231,7 @@ Chaves mais usadas:
 | `requestTimeoutMs` | `30000` | Timeout rígido por requisição; aborta o fetch ao exceder |
 | `apiBaseUrl` | `https://api.github.com` | URL base da API REST do GitHub (GitHub Enterprise) |
 | `allowedActions` | `['pr.create','pr.merge','pr.update','review.post','issue.create','issue.comment','issue.close','ci.run']` | Allowlist de ações de gravação; qualquer outra coisa é negada antes da aprovação |
+| `enableWriteTools` | `false` | Registra as oito ferramentas de gravação; por padrão apenas as sete de leitura são expostas. As gravações registradas continuam passando pela barreira de aprovação |
 | `workspaceDir` | process cwd | Diretório de trabalho para inspeção somente leitura do git |
 | `ci` | `{ enabled: false, … }` | Seção de integração CI: bot de revisão por polling, barreira de status-check e a ferramenta de execução única `ci_run` (contém todas as chaves `ci.*`) |
 

@@ -140,7 +140,7 @@ Output:
 
 `dsh-github` fills the GitHub gap between `dsh` and tools like Claude Code and Codex: the agent can read, review, open, update, and merge pull requests, read repository metadata and files, comment on and close issues, and search — while a human approves every write and the token stays secret.
 
-- **15 tools** — `pr_create`, `pr_merge`, `pr_update`, `gh_review`, `review_post`, `gh_issue`, `issue_open`, `issue_comment`, `issue_close`, `gh_search`, `gh_repo`, `gh_file`, `gh_repo_search`, `gh_checks`, all canonical JSON via `defineTool`, plus the one-shot `ci_run` when `ci.enabled` is on.
+- **15 tools, read-only by default** — the seven reads (`gh_review`, `gh_issue`, `gh_search`, `gh_repo`, `gh_file`, `gh_repo_search`, `gh_checks`) always register; the eight writes (`pr_create`, `pr_merge`, `pr_update`, `review_post`, `issue_open`, `issue_comment`, `issue_close`, and `ci_run` under `ci.enabled`) register only with `enableWriteTools: true`. All canonical JSON via `defineTool`.
 - **4 command families** — `/pr create`, `/review` (start/stop/post), `/issue open`, and `/ci` (scan/status/start/stop/run) under `ci.enabled`.
 - **Full PR lifecycle** — create → review → update (title/body/state/base) → merge (merge/squash/rebase, optional head-branch delete).
 - **Inline reviews** — `review_post` posts one summary comment or line-anchored review comments against the PR head commit.
@@ -151,6 +151,8 @@ Output:
 - **CI surface** — the one-shot `ci_run` tool, a polling review bot, and a status-check gate (composite action `action.yml`).
 
 ### Tools & surfaces
+
+The seven read tools register by default. The eight write tools register only with `enableWriteTools: true`; `ci_run` additionally needs `ci.enabled`.
 
 | Surface | Kind | Notes |
 |---|---|---|
@@ -199,9 +201,10 @@ Most-used keys:
 | `maxDiffChars` | `8000` | Character cap for PR diffs read into reviews |
 | `reviewMode` | `static` | Review engine: `static` (deterministic analyzer) or `model` (one-shot subagent through the host's `subagents` seam; fails loud when the seam is absent) |
 | `ci` | `{ enabled: false, … }` | CI integration section: polling review bot, status-check gate, and the one-shot `ci_run` tool (all `ci.*` keys live inside it) |
+| `enableWriteTools` | `false` | Register the eight write tools; the default exposes only the seven read tools. Registered writes still pass the approval gate |
 
 <details>
-<summary>Full configuration table (23 keys)</summary>
+<summary>Full configuration table (24 keys)</summary>
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -226,6 +229,7 @@ Most-used keys:
 | `requestTimeoutMs` | `30000` | Hard per-request timeout; aborts the fetch when exceeded |
 | `apiBaseUrl` | `https://api.github.com` | GitHub REST base URL (GitHub Enterprise) |
 | `allowedActions` | `['pr.create','pr.merge','pr.update','review.post','issue.create','issue.comment','issue.close','ci.run']` | Write-action whitelist; anything else is denied before approval |
+| `enableWriteTools` | `false` | Register the eight write tools; the default exposes only the seven read tools. Registered writes still pass the approval gate |
 | `workspaceDir` | process cwd | Working directory for read-only git inspection |
 | `ci` | `{ enabled: false, … }` | CI integration section: polling review bot, status-check gate, and the one-shot `ci_run` tool (all `ci.*` keys live inside it) |
 

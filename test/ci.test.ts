@@ -121,6 +121,7 @@ async function loaded(routes = ciRoutes(), config: Record<string, unknown> = {})
   await loadPlugin(services, {
     config: {
       defaultOwnerRepo: 'o/r',
+      enableWriteTools: true,
       ci: { enabled: true, pollIntervalMs: 0, reportDir },
       ...config,
     },
@@ -226,9 +227,11 @@ describe('ci_run tool (pipeline)', () => {
   it('registers ci_run only when ci.enabled', async () => {
     const on = await loaded()
     expect(on.tools.get('ci_run').name).toBe('ci_run')
+    // Writes on, CI off: the write tier registers but ci_run does not.
     const off = makeServices()
     off.credentials.values.set('GITHUB_TOKEN', TOKEN)
-    await loadPlugin(off, { config: { defaultOwnerRepo: 'o/r' }, fetchImpl: stubFetch([]) })
+    await loadPlugin(off, { config: { defaultOwnerRepo: 'o/r', enableWriteTools: true }, fetchImpl: stubFetch([]) })
+    expect(off.tools.defs.has('pr_create')).toBe(true)
     expect(off.tools.defs.has('ci_run')).toBe(false)
   })
 
@@ -308,7 +311,7 @@ describe('ci_run tool (pipeline)', () => {
   it('returns a structured error without a token', async () => {
     const services = makeServices()
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r', ci: { enabled: true, pollIntervalMs: 0, reportDir } },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true, ci: { enabled: true, pollIntervalMs: 0, reportDir } },
       runGh: async () => { throw new Error('gh unused') },
       fetchImpl: stubFetch([]),
     })

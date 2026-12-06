@@ -154,6 +154,8 @@ Salida:
 
 ### Herramientas y superficies
 
+Las siete herramientas de lectura se registran por defecto. Las ocho de escritura solo se registran con `enableWriteTools: true`; `ci_run` además requiere `ci.enabled`.
+
 | Superficie | Tipo | Notas |
 |---|---|---|
 | `pr_create` | herramienta | Crea una pull request (escritura; con aprobación) |
@@ -201,9 +203,10 @@ Claves más usadas:
 | `maxDiffChars` | `8000` | Límite de caracteres para los diffs de PR leídos en las revisiones |
 | `reviewMode` | `static` | Motor de revisión: `static` (analizador determinista) o `model` (subagente de un solo uso a través de la seam `subagents` del host; falla de forma evidente si la seam no está presente) |
 | `ci` | `{ enabled: false, … }` | Sección de integración CI: bot de revisión por sondeo, puerta de status-check y la herramienta de un solo uso `ci_run` (contiene todas las claves `ci.*`) |
+| `enableWriteTools` | `false` | Registra las ocho herramientas de escritura; por defecto solo se exponen las siete de lectura. Las escrituras registradas siguen pasando por la puerta de aprobación |
 
 <details>
-<summary>Tabla de configuración completa (23 claves)</summary>
+<summary>Tabla de configuración completa (24 claves)</summary>
 
 | Clave | Por defecto | Significado |
 |---|---|---|
@@ -228,6 +231,7 @@ Claves más usadas:
 | `requestTimeoutMs` | `30000` | Tiempo máximo por solicitud; aborta el fetch al superarse |
 | `apiBaseUrl` | `https://api.github.com` | URL base de la API REST de GitHub (GitHub Enterprise) |
 | `allowedActions` | `['pr.create','pr.merge','pr.update','review.post','issue.create','issue.comment','issue.close','ci.run']` | Lista blanca de acciones de escritura; cualquier otra se deniega antes de la aprobación |
+| `enableWriteTools` | `false` | Registra las ocho herramientas de escritura; por defecto solo se exponen las siete de lectura. Las escrituras registradas siguen pasando por la puerta de aprobación |
 | `workspaceDir` | process cwd | Directorio de trabajo para la inspección de git de solo lectura |
 | `ci` | `{ enabled: false, … }` | Sección de integración CI: bot de revisión por sondeo, puerta de status-check y la herramienta de un solo uso `ci_run` (contiene todas las claves `ci.*`) |
 

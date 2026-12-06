@@ -26,7 +26,7 @@ async function loaded(routes = DEFAULT_ROUTES, config: Record<string, unknown> =
   const services = makeServices()
   services.credentials.values.set('GITHUB_TOKEN', TOKEN)
   await loadPlugin(services, {
-    config: { defaultOwnerRepo: 'o/r', ...config },
+    config: { defaultOwnerRepo: 'o/r', enableWriteTools: true, ...config },
     runGit: async (args: string[]) => {
       const joined = args.join(' ')
       if (joined.includes('rev-parse')) return { stdout: 'feat/shiny\n' }
@@ -103,7 +103,7 @@ describe('pr_create tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async (args: string[]) => {
         if (args.join(' ').includes('rev-parse')) return { stdout: 'HEAD\n' }
         throw new Error('unused')
@@ -121,7 +121,7 @@ describe('pr_create tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -206,7 +206,7 @@ describe('gh_review tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: stubFetch([
         { match: (m: string, u: URL, i?: RequestInit) => m === 'GET' && u.pathname === '/repos/o/r/pulls/7' && accept(i) !== 'application/vnd.github.diff', respond: () => jsonResponse(200, PULL_PAYLOAD) },
@@ -303,7 +303,7 @@ describe('review_post tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -333,7 +333,7 @@ describe('review_post tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -386,7 +386,7 @@ describe('issue_comment tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -415,7 +415,7 @@ describe('issue_close tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -466,7 +466,7 @@ describe('signal handling', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: ((_input: string | URL | Request, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
         const sig = init?.signal
@@ -499,7 +499,7 @@ describe('pr_merge tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -527,7 +527,7 @@ describe('pr_merge tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -547,7 +547,7 @@ describe('pr_merge tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -587,7 +587,7 @@ describe('pr_update tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)
@@ -692,7 +692,7 @@ describe('gh_file tool', () => {
     const services = makeServices()
     services.credentials.values.set('GITHUB_TOKEN', TOKEN)
     await loadPlugin(services, {
-      config: { defaultOwnerRepo: 'o/r' },
+      config: { defaultOwnerRepo: 'o/r', enableWriteTools: true },
       runGit: async () => { throw new Error('unused') },
       fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input : input.url)

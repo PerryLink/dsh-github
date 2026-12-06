@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Read/write tool tiers: the default surface is read-only.** A new `enableWriteTools` config key (default `false`) gates the write tier. By default only the seven read tools register (`gh_review`, `gh_issue`, `gh_search`, `gh_repo`, `gh_file`, `gh_repo_search`, `gh_checks`); `enableWriteTools: true` adds `pr_create`, `pr_merge`, `pr_update`, `review_post`, `issue_open`, `issue_comment`, and `issue_close`, plus `ci_run` when `ci.enabled` is also on. A profile that never writes to GitHub can no longer see or call a write tool. Registered writes keep the `allowedActions` whitelist and the approval gate.
+- The composite action now sets `enableWriteTools: true` in its generated overlay, so the headless CI run keeps `ci_run` and the review pipeline. Tests cover the default read-only surface, both tiers, and the double gate on `ci_run`.
+
 ## [0.7.38] - 2026-12-05
 
 - Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.

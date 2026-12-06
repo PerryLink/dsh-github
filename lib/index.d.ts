@@ -1,9 +1,11 @@
 /**
  * dsh-github: GitHub integration for DeepSeek Harness.
  *
- * Tools: pr_create / pr_merge / pr_update / review_post / issue_open /
- * issue_comment / issue_close / ci_run (writes), gh_review / gh_issue /
- * gh_search / gh_repo / gh_file (reads). Commands: /pr create, /review
+ * Tools: seven read tools (gh_review / gh_issue / gh_search / gh_repo /
+ * gh_file / gh_repo_search / gh_checks) register by default; the eight write
+ * tools (pr_create / pr_merge / pr_update / review_post / issue_open /
+ * issue_comment / issue_close, plus ci_run when `ci.enabled`) register only
+ * when `enableWriteTools` is true. Commands: /pr create, /review
  * (start|stop|post), /issue open, /ci (scan|status|start|stop|run — when
  * `ci.enabled`). Background review jobs run the deterministic analyzer by
  * default; `reviewMode: "model"` delegates the capped diff to a one-shot

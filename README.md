@@ -140,7 +140,7 @@ created pull request #7: https://github.com/o/r/pull/7 (main ← feat/shiny)
 
 `dsh-github` 补上了 `dsh` 与 Claude Code、Codex 之类工具之间的 GitHub 缺口：agent 能读、审、开、改、合 PR，读仓库元数据与文件，评论与关闭 issue，以及搜索——每个写操作都有人类审批，token 全程保密。
 
-- **15 个工具** —— `pr_create`、`pr_merge`、`pr_update`、`gh_review`、`review_post`、`gh_issue`、`issue_open`、`issue_comment`、`issue_close`、`gh_search`、`gh_repo`、`gh_file`、`gh_repo_search`、`gh_checks`，全部经 `defineTool` 返回规范 JSON；`ci.enabled` 打开时再加一次性 `ci_run`。
+- **15 个工具，默认只读** —— 7 个读工具（`gh_review`、`gh_issue`、`gh_search`、`gh_repo`、`gh_file`、`gh_repo_search`、`gh_checks`）始终注册；8 个写工具（`pr_create`、`pr_merge`、`pr_update`、`review_post`、`issue_open`、`issue_comment`、`issue_close`，以及 `ci.enabled` 下的 `ci_run`）仅在 `enableWriteTools: true` 时注册。全部经 `defineTool` 返回规范 JSON。
 - **4 族命令** —— `/pr create`、`/review`（start / stop / post）、`/issue open`，以及 `ci.enabled` 下的 `/ci`（scan / status / start / stop / run）。
 - **完整 PR 生命周期** —— 创建 → 审查 → 更新（标题 / 正文 / 状态 / 目标分支）→ 合并（merge / squash / rebase，可选合并后删源分支）。
 - **行级审查** —— `review_post` 可发布单条汇总评论，或按行锚定 PR head commit 的行级审查评论。
@@ -151,6 +151,8 @@ created pull request #7: https://github.com/o/r/pull/7 (main ← feat/shiny)
 - **CI 界面** —— 一次性 `ci_run` 工具、轮询式审查机器人与状态检查门禁（复合动作 `action.yml`）。
 
 ### 工具与界面
+
+7 个读工具默认注册；8 个写工具仅在 `enableWriteTools: true` 时注册（`ci_run` 还需 `ci.enabled`）。
 
 | 界面 | 类型 | 说明 |
 |---|---|---|
@@ -199,9 +201,10 @@ created pull request #7: https://github.com/o/r/pull/7 (main ← feat/shiny)
 | `maxDiffChars` | `8000` | 审查读取 PR diff 的字符数上限 |
 | `reviewMode` | `static` | 评审引擎：`static`（确定性分析器）或 `model`（经宿主 `subagents` 接缝的一次性 subagent；接缝缺失时响亮失败） |
 | `ci` | `{ enabled: false, … }` | CI 集成段：轮询式审查机器人、状态检查门禁与一次性 `ci_run` 工具（其下为全部 `ci.*` 子键） |
+| `enableWriteTools` | `false` | 是否注册 8 个写工具；默认只暴露 7 个读工具。注册后的写操作仍经审批门 |
 
 <details>
-<summary>完整配置表（23 个键）</summary>
+<summary>完整配置表（24 个键）</summary>
 
 | 键 | 默认值 | 含义 |
 |---|---|---|
@@ -226,6 +229,7 @@ created pull request #7: https://github.com/o/r/pull/7 (main ← feat/shiny)
 | `requestTimeoutMs` | `30000` | 单次请求硬超时；超时即中止 fetch |
 | `apiBaseUrl` | `https://api.github.com` | GitHub REST 基地址（GitHub Enterprise） |
 | `allowedActions` | `pr.create` · `pr.merge` · `pr.update` · `review.post` · `issue.create` · `issue.comment` · `issue.close` · `ci.run` | 写动作白名单；名单外直接拒绝 |
+| `enableWriteTools` | `false` | 是否注册 8 个写工具；默认只暴露 7 个读工具。注册后的写操作仍经审批门 |
 | `workspaceDir` | 进程 cwd | 只读 git 检查的工作目录 |
 | `ci` | `{ enabled: false, … }` | CI 集成段：轮询式审查机器人、状态检查门禁与一次性 `ci_run` 工具（其下为全部 `ci.*` 子键） |
 
