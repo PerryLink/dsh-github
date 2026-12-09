@@ -29,12 +29,12 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-C71D23?style=flat-square&labelColor=2B3245&logo=gitee)](https://gitee.com/perrylink/dsh-github)
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-github
+dsh plugin --profile <name> add dsh-github-bot
 ```
 
 </div>
 
-<sub>Community plugin, not affiliated with DeepSeek. Canonical repository: <https://github.com/PerryLink/dsh-github> (Gitee is a mirror). It publishes to npm as `@perrylink/dsh-github`; the bare name `dsh-github` belongs to a different, unrelated project. Moved to [dsh-github-bot](https://github.com/PerryLink/dsh-github-bot): this repository stays as a pointer/backup, the old npm package `@perrylink/dsh-github` is deprecated — install `dsh-github-bot` for new work.</sub>
+> ⚠️ **ARCHIVED** — Community plugin, not affiliated with DeepSeek. Canonical repository: <https://github.com/PerryLink/dsh-github> (Gitee is a mirror). It publishes to npm as `@perrylink/dsh-github`; the bare name `dsh-github` belongs to a different, unrelated project. Moved to [dsh-github-bot](https://github.com/PerryLink/dsh-github-bot): this repository stays as a pointer/backup, the old npm package `@perrylink/dsh-github` is deprecated — install `dsh-github-bot` for new work.
 
 ## What it is
 
@@ -51,9 +51,9 @@ dsh plugin --profile <name> add @perrylink/dsh-github
 
    ```sh
    # git channel (latest main; equivalent to git+https://github.com/PerryLink/dsh-github.git)
-   dsh plugin --profile web add github:PerryLink/dsh-github
+   dsh plugin --profile web add github:PerryLink/dsh-github-bot
    # npm channel (published releases)
-   dsh plugin --profile web add @perrylink/dsh-github
+   dsh plugin --profile web add dsh-github-bot
    # tarball channel: pnpm pack in this repo, then
    dsh plugin --profile web add ./perrylink-dsh-github-<version>.tgz
    ```
@@ -343,7 +343,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 - [OpenSSF Scorecard report](https://securityscorecards.dev/viewer/?uri=github.com/PerryLink/dsh-github) (driven by [.github/workflows/scorecard.yml](.github/workflows/scorecard.yml))
 - [dsh-plugin-doctor verification report](https://github.com/PerryLink/dsh-plugin-doctor#verified-徽章) (K10–K13 all `pass`)
 - [DSH Market](https://dsh.market/) (listed)
-- **1024 store channel**: `npm i -g dsh1024` once, then `dsh1024 plugin --profile web add @perrylink/dsh-github` (counts toward the [deepseek1024.com](https://deepseek1024.com) install ranking)
+- **1024 store channel**: `npm i -g dsh1024` once, then `dsh1024 plugin --profile web add dsh-github-bot` (counts toward the [deepseek1024.com](https://deepseek1024.com) install ranking)
 - [Ecosystem knowledge base](https://perrylink.github.io/dsh-plugin-guide/) — measured data, not marketing: plugin development guide · plugin-selection data · maintenance criteria
 
 ## Development

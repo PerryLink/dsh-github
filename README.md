@@ -29,12 +29,12 @@
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-C71D23?style=flat-square&labelColor=2B3245&logo=gitee)](https://gitee.com/perrylink/dsh-github)
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-github
+dsh plugin --profile <name> add dsh-github-bot
 ```
 
 </div>
 
-<sub>社区插件，与 DeepSeek 官方无关；唯一仓库：<https://github.com/PerryLink/dsh-github>（Gitee 为镜像）。npm 发布名是 `@perrylink/dsh-github`，裸名 `dsh-github` 属于另一个无关项目。项目已迁移到 [dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)：本仓库保留为索引/备份，旧 npm 包 `@perrylink/dsh-github` 已弃用，新工作请安装 `dsh-github-bot`。</sub>
+> ⚠️ **本仓库已归档** — 社区插件，与 DeepSeek 官方无关；唯一仓库：<https://github.com/PerryLink/dsh-github>（Gitee 为镜像）。npm 发布名是 `@perrylink/dsh-github`，裸名 `dsh-github` 属于另一个无关项目。项目已迁移到 [dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)：本仓库保留为索引/备份，旧 npm 包 `@perrylink/dsh-github` 已弃用，新工作请安装 `dsh-github-bot`。
 
 ## 它是什么
 
@@ -55,9 +55,9 @@ dsh plugin --profile <name> add @perrylink/dsh-github
 
    ```sh
    # git 通道（最新 main；等价于 git+https://github.com/PerryLink/dsh-github.git）
-   dsh plugin --profile web add github:PerryLink/dsh-github
+   dsh plugin --profile web add github:PerryLink/dsh-github-bot
    # npm 通道（已发布版本）
-   dsh plugin --profile web add @perrylink/dsh-github
+   dsh plugin --profile web add dsh-github-bot
    # tarball 通道：本仓库 pnpm pack 后
    dsh plugin --profile web add ./perrylink-dsh-github-<version>.tgz
    ```
@@ -343,7 +343,7 @@ profile patch 覆盖示例：
 - [OpenSSF Scorecard 报告](https://securityscorecards.dev/viewer/?uri=github.com/PerryLink/dsh-github)（由 [.github/workflows/scorecard.yml](.github/workflows/scorecard.yml) 驱动）
 - [dsh-plugin-doctor 验证报告](https://github.com/PerryLink/dsh-plugin-doctor#verified-徽章)（K10–K13 全 `pass`）
 - [DSH Market](https://dsh.market/)（已上架）
-- **1024 商店渠道**：先 `npm i -g dsh1024`，再 `dsh1024 plugin --profile web add @perrylink/dsh-github`（计入 [deepseek1024.com](https://deepseek1024.com) 安装排行）
+- **1024 商店渠道**：先 `npm i -g dsh1024`，再 `dsh1024 plugin --profile web add dsh-github-bot`（计入 [deepseek1024.com](https://deepseek1024.com) 安装排行）
 - [生态实测知识库](https://perrylink.github.io/dsh-plugin-guide/)：插件开发指南 · 选型实测数据 · 维护取舍判据
 
 ## 开发

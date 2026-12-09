@@ -31,12 +31,12 @@ DeepSeek Harness के लिए होस्ट-साइड प्लगइ�
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-C71D23?style=flat-square&labelColor=2B3245&logo=gitee)](https://gitee.com/perrylink/dsh-github)
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-github
+dsh plugin --profile <name> add dsh-github-bot
 ```
 
 </div>
 
-<sub>समुदाय प्लगइन, DeepSeek से संबद्ध नहीं। एकमात्र रेपो: <https://github.com/PerryLink/dsh-github> (Gitee मिरर है)। यह npm पर `@perrylink/dsh-github` के रूप में प्रकाशित होता है; सादा नाम `dsh-github` किसी असंबंधित प्रोजेक्ट का है। प्रोजेक्ट [dsh-github-bot](https://github.com/PerryLink/dsh-github-bot) पर स्थानांतरित: यह रेपो इंडेक्स/बैकअप रहेगा, पुराना npm पैकेज `@perrylink/dsh-github` अप्रचलित है — नए काम के लिए `dsh-github-bot` इंस्टॉल करें।</sub>
+> ⚠️ **ARCHIVED** — समुदाय प्लगइन, DeepSeek से संबद्ध नहीं। एकमात्र रेपो: <https://github.com/PerryLink/dsh-github> (Gitee मिरर है)। यह npm पर `@perrylink/dsh-github` के रूप में प्रकाशित होता है; सादा नाम `dsh-github` किसी असंबंधित प्रोजेक्ट का है। प्रोजेक्ट [dsh-github-bot](https://github.com/PerryLink/dsh-github-bot) पर स्थानांतरित: यह रेपो इंडेक्स/बैकअप रहेगा, पुराना npm पैकेज `@perrylink/dsh-github` अप्रचलित है — नए काम के लिए `dsh-github-bot` इंस्टॉल करें।
 
 ## यह क्या है
 
@@ -57,9 +57,9 @@ dsh plugin --profile <name> add @perrylink/dsh-github
 
    ```sh
    # git channel (नवीनतम main; git+https://github.com/PerryLink/dsh-github.git के बराबर)
-   dsh plugin --profile web add github:PerryLink/dsh-github
+   dsh plugin --profile web add github:PerryLink/dsh-github-bot
    # npm channel (प्रकाशित रिलीज़)
-   dsh plugin --profile web add @perrylink/dsh-github
+   dsh plugin --profile web add dsh-github-bot
    # tarball channel: इस repo में pnpm pack, फिर
    dsh plugin --profile web add ./perrylink-dsh-github-<version>.tgz
    ```
@@ -345,7 +345,7 @@ token न होने पर tool structured error लौटाता है �
 - [OpenSSF Scorecard रिपोर्ट](https://securityscorecards.dev/viewer/?uri=github.com/PerryLink/dsh-github) ([.github/workflows/scorecard.yml](.github/workflows/scorecard.yml) से संचालित)
 - [dsh-plugin-doctor सत्यापन रिपोर्ट](https://github.com/PerryLink/dsh-plugin-doctor#verified-徽章) (K10–K13 सभी `pass`)
 - [DSH Market](https://dsh.market/) (सूचीबद्ध)
-- **1024 स्टोर चैनल**: एक बार `npm i -g dsh1024`, फिर `dsh1024 plugin --profile web add @perrylink/dsh-github` ([deepseek1024.com](https://deepseek1024.com) इंस्टॉल रैंकिंग में गिना जाता है)
+- **1024 स्टोर चैनल**: एक बार `npm i -g dsh1024`, फिर `dsh1024 plugin --profile web add dsh-github-bot` ([deepseek1024.com](https://deepseek1024.com) इंस्टॉल रैंकिंग में गिना जाता है)
 - [पारिस्थितिकी ज्ञानकोश](https://perrylink.github.io/dsh-plugin-guide/) — मापा गया डेटा, मार्केटिंग नहीं: प्लगइन विकास गाइड · चयन डेटा · रखरखाव मानदंड
 
 ## विकास
